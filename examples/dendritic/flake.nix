@@ -1,6 +1,5 @@
 {
   inputs.nixpkgs.url = "nixpkgs"; # Replace with your preferred version of nixpkgs.
-  # note the lack of any other inputs!!
 
   outputs =
     { nixpkgs, ... }@inputs:

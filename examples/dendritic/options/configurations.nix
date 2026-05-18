@@ -5,7 +5,7 @@
 
 {
   options.nixosConfigurations = lib.mkOption {
-    type = with lib.types; lazyAttrsOf raw;
+    type = with lib.types; lazyAttrsOf raw; # note that raw means you can only define this once, there is no merging
     default = { };
   };
 }

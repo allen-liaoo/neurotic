@@ -16,6 +16,6 @@
       config.some-option = innerArg + 10;
 
       # You can also include modules that *aren't* top-level, such as:
-      # imports = [ ./nixos-only/packages.nix ];
+      # imports = [ ../nixos-only/packages.nix ];
     };
 }

@@ -6,16 +6,16 @@ let
 
   # Evaluate all the top-level modules.
   top-level =
-    evalModules
+    (evalModules
       {
         # Defines every file that will be imported.
         # Import only top-level modules here.
         modules = [
-          ./options.nix
+          ./top-option.nix
 
-          ./some-module.nix
-          # This isn't needed because ./some-module.nix already imports ./another-module.nix.
-          # ./another-module.nix
+          ./top-level/some-module.nix
+          # This isn't needed because ./top-level/some-module.nix already imports ./top-level/another-module.nix.
+          # ./top-level/another-module.nix
 
           # If you want to import everything, like in a typical dendritic config, use the import-tree function from the flake example.
         ];
@@ -23,15 +23,15 @@ let
         specialArgs = {
           outerArg = 17;
         };
-      }
+      })
       .config; # Pull out the config attribute to get the result of the evaluation.
 in
 nixosSystem {
   modules = [
     # You can import nixos modules here.
-    ./nixos-only/c.nix
+    ./nixos-only/packages.nix
 
-    # You can also include outputs of your top-level.
+    # You probably also want to include output modules of your top-level module.
     top-level.modules.nixos.some-module
     top-level.modules.nixos.another-module
   ];

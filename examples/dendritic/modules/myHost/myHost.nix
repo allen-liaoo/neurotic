@@ -1,10 +1,10 @@
 # This file is top-level, as you are probably used to with dendritic.
 # You can set things that you defined in options.
-{ lib, config, ... }:
+{ inputs, lib, config, ... }:
 
 {
   modules.nixos.myHostConfig =
-    # arguments go here
+    # module arguments go here
     { ... }:
     {
       imports = [

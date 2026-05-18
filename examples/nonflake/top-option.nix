@@ -5,7 +5,7 @@
 
 {
   options.modules = lib.mkOption {
-    type = with lib.types; lazyAttrsOf (lazyAttrsOf deferredModule);
+    type = with lib.types; lazyAttrsOf (lazyAttrsOf deferredModule); # deferedModules allow you to collect modules without automatically evaluating them
     default = { };
   };
 }
